@@ -1,0 +1,35 @@
+name: "Capa 2 - Gobierno y Validaciones"
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: "Version de Java solicitada"
+        required: true
+        type: string
+
+jobs:
+  validate:
+    name: Validar politicas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validar version de Java
+        env:
+          JAVA_VERSION: ${{ inputs.java-version }}
+        run: |
+          echo "Validando Java $JAVA_VERSION"
+
+          if [ "$JAVA_VERSION" != "17" ]; then
+            echo "ERROR: Solo se permite Java 17"
+            exit 1
+          fi
+
+          echo "Validacion exitosa"
+
+  build:
+    name: Ejecutar Capa 1
+    needs: validate
+    uses: ./.github/workflows/java-gradle-build.yml
+    with:
+      java-version: ${{ inputs.java-version }}
