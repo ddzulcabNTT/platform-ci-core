@@ -1,0 +1,29 @@
+name: "Capa 1 - Java Gradle Build"
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: "Version de Java"
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - name: Dar permisos a Gradle
+        run: chmod +x ./gradlew
+
+      - name: Compilar y ejecutar pruebas
+        run: ./gradlew clean build
